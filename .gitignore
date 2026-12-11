@@ -1,0 +1,15 @@
+# Godot generated files
+.godot/
+.import/
+.export/
+export_credentials.cfg
+
+# Exported builds
+*.exe
+*.pck
+*.zip
+*.wasm
+
+# OS generated files
+.DS_Store
+Thumbs.db

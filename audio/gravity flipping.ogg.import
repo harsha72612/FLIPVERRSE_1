@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bm3k65kv76oya"
+path="res://.godot/imported/gravity flipping.ogg-7d99c4d028a3858a8e4d1654e0f0bf56.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/gravity flipping.ogg"
+dest_files=["res://.godot/imported/gravity flipping.ogg-7d99c4d028a3858a8e4d1654e0f0bf56.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

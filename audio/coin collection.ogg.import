@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://6ux8urcwkgqo"
+path="res://.godot/imported/coin collection.ogg-7b0f7367ab8e23b040b555f9756ef7e4.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/coin collection.ogg"
+dest_files=["res://.godot/imported/coin collection.ogg-7b0f7367ab8e23b040b555f9756ef7e4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

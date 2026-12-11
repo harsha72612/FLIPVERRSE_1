@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cem4hl3rcs6y1"]
+
+[ext_resource type="Script" uid="uid://j2ocls4pb8o7" path="res://scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://yx1t5s4bqpkc" path="res://scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://edi7mht3y602" path="res://scripts/background.gd" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://c813ffnjk74nb" path="res://audio/background music.mp3" id="4_272bh"]
+[ext_resource type="AudioStream" uid="uid://bm3k65kv76oya" path="res://audio/gravity flipping.ogg" id="5_5vw27"]
+[ext_resource type="AudioStream" uid="uid://6ux8urcwkgqo" path="res://audio/coin collection.ogg" id="6_kek77"]
+[ext_resource type="AudioStream" uid="uid://bilch71xfp2d3" path="res://audio/collision.ogg" id="7_4c57u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3moom"]
+size = Vector2(1152, 40)
+
+[node name="Main" type="Node2D" unique_id=2107887770]
+script = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=1082418146 instance=ExtResource("1_ig7tw")]
+position = Vector2(180, 580)
+
+[node name="Trail" type="CPUParticles2D" parent="Player" unique_id=172190095]
+position = Vector2(-20, 0)
+amount = 35
+lifetime = 0.4
+direction = Vector2(-1, 0)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 100.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=455363285]
+position = Vector2(576, 628)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=925920514]
+shape = SubResource("RectangleShape2D_3moom")
+
+[node name="Polygon2D" type="Polygon2D" parent="Floor" unique_id=1426725602]
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=1211540824]
+position = Vector2(576, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=168664931]
+shape = SubResource("RectangleShape2D_3moom")
+
+[node name="Polygon2D" type="Polygon2D" parent="Ceiling" unique_id=266176595]
+
+[node name="ObstacleTimer" type="Timer" parent="." unique_id=39135005]
+wait_time = 1.7999999999999998
+
+[node name="CoinTimer" type="Timer" parent="." unique_id=1674358327]
+wait_time = 2.5
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=417324121]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=2114260115]
+offset_left = 25.0
+offset_top = 50.0
+offset_right = 65.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 24
+
+[node name="BestLabel" type="Label" parent="UI" unique_id=1936079365]
+offset_left = 950.0
+offset_top = 50.0
+offset_right = 990.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 24
+
+[node name="CoinLabel" type="Label" parent="UI" unique_id=1324112018]
+offset_left = 500.0
+offset_top = 50.0
+offset_right = 600.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "COINS: 0"
+
+[node name="MenuPanel" type="Panel" parent="UI" unique_id=1389465151]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MessageLabel" type="RichTextLabel" parent="UI" unique_id=231716237]
+offset_top = 155.0
+offset_right = 1152.0
+offset_bottom = 555.0
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Background" type="Node2D" parent="." unique_id=1089777361]
+z_index = -10
+script = ExtResource("3_h2yge")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1728564868]
+stream = ExtResource("4_272bh")
+volume_db = -18.0
+autoplay = true
+
+[node name="FlipSound" type="AudioStreamPlayer2D" parent="." unique_id=1431565093]
+stream = ExtResource("5_5vw27")
+volume_db = -5.0
+
+[node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=916862780]
+stream = ExtResource("6_kek77")
+volume_db = -5.0
+
+[node name="CollisionSound" type="AudioStreamPlayer2D" parent="." unique_id=573930831]
+stream = ExtResource("7_4c57u")
+volume_db = -3.0
